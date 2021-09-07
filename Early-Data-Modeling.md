@@ -20,3 +20,8 @@ The current approach to querying seasons and rendering their lists of episodes t
 While I'm sure there's a solution which can maintain this approach while still tracking selected episodes amongst the seasons, it is inherently over-convoluted and there undeniably exists a more reasonable argument for replacing this approach with one that utilizes the tracking object.
 
 As such, the new behavior when locking in a show name will be to query the first season, store it in the JSON object, along with storing the totalSeasons value into state. Then, query all remaining seasons, appending each to the JSON object. 
+Now, when the user changes among seasons, the list of episodes is to be fetched from this internal JSON object instead of querying the API/db again.
+
+When a user selects an episode (by checking the given checkbox), the JSON object will need to have the relevant episode's isSelected value updated to True. Likewise, when a user disables a checkbox, the episode must be identified within the JSON object and its isSelected value must be set to False.
+
+With this in mind, the creation of each episode checkbox w/ label must be done so that isSelected is passed as a prop for setting the input's "checked" attribute with the isSelected prop value.
