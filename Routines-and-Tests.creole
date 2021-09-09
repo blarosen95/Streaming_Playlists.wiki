@@ -1,4 +1,4 @@
-### Lots of SQL
+=== Lots of SQL
 {{{
 create or replace function modeling.serial_to_playlistshows(playlist_id integer, show_name character varying) returns integer
 	language plpgsql
@@ -165,5 +165,5 @@ alter function modeling.serial_to_playlistepisodes(varchar, varchar, varchar, va
 
 }}}
 
-### TL;DR
+=== TL;DR
 These 5 routines allow for de-serialization of JSON output I grabbed directly from the application and subsequent insertion into usable tables in my current PostgreSQL database. However, there must first be an insertion into a "playlists_jason" table by hand or by the application itself. In order to utilize these 5 routines effectively, I will need to write out my trigger next.
